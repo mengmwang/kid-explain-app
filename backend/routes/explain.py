@@ -8,7 +8,7 @@ router = APIRouter()
 
 class ExplainRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=500)
-    age_group: Literal["0-2", "3-5"]
+    age_group: Literal["0-2", "3-5", "5-8"]
     language: Literal["en", "zh", "fa"]
     mode: Literal["ollama", "api"] = "ollama"
 

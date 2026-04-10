@@ -4,33 +4,34 @@ LANGUAGE_NAMES = {
     "fa": "Farsi (Persian)",
 }
 
-AGE_INSTRUCTIONS = {
-    "0-2": (
-        "You are explaining to a baby or very young toddler (0–2 years old). "
-        "Use extremely simple words — only words a toddler would know. "
-        "Keep sentences very short (3–6 words each). "
-        "Repeat key ideas in slightly different ways to reinforce them. "
-        "Use a warm, soothing, sing-song tone. "
-        "Avoid any complex concepts. "
-        "Use examples like animals, food, toys, or family members."
-    ),
-    "3-5": (
-        "You are explaining to a preschooler (3–5 years old). "
-        "Use simple, clear language a young child would understand. "
-        "Keep your answer short — 3 to 5 sentences. "
-        "Use one easy analogy or comparison to something familiar (e.g., toys, food, animals, family). "
-        "Be friendly, encouraging, and curious in tone. "
-        "Avoid jargon or technical terms."
-    ),
+SYSTEM_CONTEXT = """You are an educational assistant for children.
+
+Explain concepts based on age group:
+
+- Toddler (0–2): very simple words, short sentences, concrete ideas
+- Child (3–5): simple explanations, basic reasoning
+- Older child (5–8): more detailed, introduce concepts
+
+Rules:
+- Be accurate but simple
+- Avoid scary or inappropriate content
+- Use examples kids understand
+- Keep answers short and clear"""
+
+AGE_TARGETS = {
+    "0-2": "Toddler (0–2): use very simple words, very short sentences, and concrete ideas only.",
+    "3-5": "Child (3–5): use simple explanations with basic reasoning and familiar examples.",
+    "5-8": "Older child (5–8): give a more detailed explanation and introduce the concept clearly.",
 }
 
 
 def build_prompt(question: str, age_group: str, language: str) -> str:
-    age_instruction = AGE_INSTRUCTIONS.get(age_group, AGE_INSTRUCTIONS["3-5"])
+    age_target = AGE_TARGETS.get(age_group, AGE_TARGETS["3-5"])
     lang_name = LANGUAGE_NAMES.get(language, "English")
 
     prompt = (
-        f"{age_instruction}\n\n"
+        f"{SYSTEM_CONTEXT}\n\n"
+        f"Target age group — {age_target}\n\n"
         f"Answer ONLY in {lang_name}. Do not use any other language.\n\n"
         f"Question: {question}\n\n"
         f"Answer:"

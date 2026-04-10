@@ -1,4 +1,4 @@
-export type AgeGroup = "0-2" | "3-5";
+export type AgeGroup = "0-2" | "3-5" | "5-8";
 export type Language = "en" | "zh" | "fa";
 export type Mode = "ollama" | "api";
 

@@ -115,7 +115,7 @@ export default function App() {
         </div>
 
         <p className="text-center text-xs text-slate-400 mt-5 font-medium">
-          Powered by Ollama · llama3
+          Powered by Ollama · gemma4:e2b
         </p>
       </div>
     </div>

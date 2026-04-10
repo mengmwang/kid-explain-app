@@ -8,6 +8,7 @@ interface AgeSelectorProps {
 const options: { value: AgeGroup; label: string; emoji: string; desc: string }[] = [
   { value: "0-2", label: "0–2 years", emoji: "👶", desc: "Baby talk" },
   { value: "3-5", label: "3–5 years", emoji: "🧒", desc: "Simple words" },
+  { value: "5-8", label: "5–8 years", emoji: "🧑", desc: "Basic reasoning" },
 ];
 
 export function AgeSelector({ value, onChange }: AgeSelectorProps) {

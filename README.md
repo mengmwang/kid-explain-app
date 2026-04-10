@@ -19,7 +19,7 @@ Explain anything to toddlers (0–5) in simple, loving language — powered by a
 |----------|-----------------------------|
 | Frontend | React 18 + Vite + TypeScript + Tailwind CSS |
 | Backend  | Python FastAPI              |
-| LLM      | Ollama (`llama3`) / API stub |
+| LLM      | Ollama (`gemma4:e2b`) / API stub |
 
 ---
 
@@ -27,7 +27,7 @@ Explain anything to toddlers (0–5) in simple, loving language — powered by a
 
 - **Python 3.11+**
 - **Node.js 18+** (with npm)
-- **Ollama** running locally with `llama3` pulled
+- **Ollama** running locally with `gemma4:e2b` pulled
 
 ---
 
@@ -37,7 +37,7 @@ Explain anything to toddlers (0–5) in simple, loving language — powered by a
 
 ```bash
 # Install Ollama: https://ollama.com
-ollama pull llama3
+ollama pull gemma4:e2b
 ollama serve        # starts on http://localhost:11434
 ```
 
