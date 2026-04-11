@@ -8,7 +8,7 @@ def _settings() -> dict:
     load_dotenv(override=True)
     return {
         "ollama_base_url": os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
-        "ollama_model": os.getenv("OLLAMA_MODEL", "gemma4:e2b"),
+        "ollama_model": os.environ["OLLAMA_MODEL"],
         "api_key": os.getenv("API_KEY", ""),
         "api_model": os.getenv("API_MODEL", ""),
         "api_base_url": os.getenv("API_BASE_URL", ""),
