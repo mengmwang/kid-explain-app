@@ -2,16 +2,18 @@
 
 > Explain anything to your child — in words they actually understand.
 
-KidExplain is a local-first web app that uses an LLM to translate any concept into age-appropriate language for toddlers. Supports multiple age groups and languages, runs entirely on your machine via [Ollama](https://ollama.com).
+KidExplain is a local-first web app that uses an LLM to translate any concept into age-appropriate language for children. Supports multiple age groups and languages, runs entirely on your machine via [Ollama](https://ollama.com).
+
+Built with [Claude Code](https://claude.ai/code).
 
 ---
 
 ## Features
 
-- **Age-aware explanations** — baby talk for 0–2, simple words + analogies for 3–5
+- **Age-aware explanations** — baby talk for 0–2, simple words + analogies for 3–5, and short explanations for 5–8
 - **Multilingual** — English, Chinese (Simplified), and Farsi
 - **Local & private** — runs on Ollama, no data leaves your machine
-- **API mode** — swap in any OpenAI-compatible API (GPT-4o, etc.)
+- **API mode** — swap in any OpenAI-compatible API (GPT-4o, etc.) *(under development)*
 - **Mobile-friendly** — responsive layout works on phones and tablets
 - **Network access** — serve to other devices on your local network
 
@@ -110,7 +112,7 @@ Then open `http://<your-local-ip>:5173` on any device on the same network.
 | Field       | Type                          | Description                       |
 |-------------|-------------------------------|-----------------------------------|
 | `question`  | `string`                      | The concept to explain            |
-| `age_group` | `"0-2"` \| `"3-5"`           | Target age of the child           |
+| `age_group` | `"0-2"` \| `"3-5"` \| `"5-8"` | Target age of the child         |
 | `language`  | `"en"` \| `"zh"` \| `"fa"`  | Output language                   |
 | `mode`      | `"ollama"` \| `"api"`        | LLM backend (default: `"ollama"`) |
 
