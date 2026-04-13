@@ -1,90 +1,94 @@
 # KidExplain
 
-Explain anything to toddlers (0–5) in simple, loving language — powered by a local LLM via Ollama.
+> Explain anything to your child — in words they actually understand.
+
+KidExplain is a local-first web app that uses an LLM to translate any concept into age-appropriate language for toddlers. Supports multiple age groups and languages, runs entirely on your machine via [Ollama](https://ollama.com).
 
 ---
 
 ## Features
 
-- Ask any question a parent needs to explain to a small child
-- Choose age group: **0–2** (baby talk) or **3–5** (simple words + analogies)
-- Choose language: **English**, **Chinese (Simplified)**, or **Farsi**
-- Runs locally with **Ollama** (default) or any OpenAI-compatible API
+- **Age-aware explanations** — baby talk for 0–2, simple words + analogies for 3–5
+- **Multilingual** — English, Chinese (Simplified), and Farsi
+- **Local & private** — runs on Ollama, no data leaves your machine
+- **API mode** — swap in any OpenAI-compatible API (GPT-4o, etc.)
+- **Mobile-friendly** — responsive layout works on phones and tablets
+- **Network access** — serve to other devices on your local network
 
 ---
 
 ## Stack
 
-| Layer    | Tech                        |
-|----------|-----------------------------|
+| Layer    | Tech |
+|----------|------|
 | Frontend | React 18 + Vite + TypeScript + Tailwind CSS |
-| Backend  | Python FastAPI              |
-| LLM      | Ollama (`gemma4:e2b`) / API stub |
+| Backend  | Python FastAPI |
+| LLM      | Ollama (`gemma4:e2b`) or any OpenAI-compatible API |
 
 ---
 
 ## Prerequisites
 
-- **Python 3.11+**
-- **Node.js 18+** (with npm)
-- **Ollama** running locally with `gemma4:e2b` pulled
+- [Python 3.11+](https://www.python.org/)
+- [Node.js 18+](https://nodejs.org/)
+- [Ollama](https://ollama.com) running locally
 
 ---
 
 ## Quick Start
 
-### 1. Install and run Ollama
+### 1. Set up Ollama
 
 ```bash
-# Install Ollama: https://ollama.com
+# Install Ollama from https://ollama.com, then:
 ollama pull gemma4:e2b
-ollama serve        # starts on http://localhost:11434
+ollama serve          # starts at http://localhost:11434
 ```
 
-### 2. Backend
+### 2. Start the backend
 
 ```bash
 cd backend
 
-# Create a virtual environment
 python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
+source .venv/bin/activate     # Windows: .venv\Scripts\activate
 
-# Install dependencies
 pip install -r requirements.txt
-
-# Configure environment
-cp .env.example .env
-# Edit .env if needed (defaults work for Ollama)
-
-# Run the server
 uvicorn main:app --reload --port 8000
 ```
 
-Backend will be available at `http://localhost:8000`.
+API available at `http://localhost:8000` — interactive docs at `/docs`.
 
-Interactive API docs: `http://localhost:8000/docs`
-
-### 3. Frontend
+### 3. Start the frontend
 
 ```bash
 cd frontend
-
 npm install
 npm run dev
 ```
 
-Frontend will be available at `http://localhost:5173`.
+App available at `http://localhost:5173`.
+
+### Serve on your local network (e.g. phone/tablet)
+
+```bash
+# Backend
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+# Frontend
+npm run dev -- --host
+```
+
+Then open `http://<your-local-ip>:5173` on any device on the same network.
 
 ---
 
 ## Usage
 
 1. Open `http://localhost:5173`
-2. Type your question (e.g. *"Why do people die?"*)
-3. Select the child's age group
-4. Select the output language
-5. Click **Explain ✨** (or press `⌘+Enter`)
+2. Select the child's **age group** and **language**
+3. Type your question — *"Why do people die?"*, *"What is rain?"*
+4. Press **Enter** (desktop) or tap **Explain** (mobile)
 
 ---
 
@@ -92,7 +96,7 @@ Frontend will be available at `http://localhost:5173`.
 
 ### `POST /api/explain`
 
-**Request body:**
+**Request**
 
 ```json
 {
@@ -103,14 +107,14 @@ Frontend will be available at `http://localhost:5173`.
 }
 ```
 
-| Field       | Type                         | Description                          |
-|-------------|------------------------------|--------------------------------------|
-| `question`  | `string`                     | The concept to explain               |
-| `age_group` | `"0-2"` \| `"3-5"`          | Target age of the child              |
-| `language`  | `"en"` \| `"zh"` \| `"fa"` | Output language                      |
-| `mode`      | `"ollama"` \| `"api"`       | LLM backend (default: `"ollama"`)    |
+| Field       | Type                          | Description                       |
+|-------------|-------------------------------|-----------------------------------|
+| `question`  | `string`                      | The concept to explain            |
+| `age_group` | `"0-2"` \| `"3-5"`           | Target age of the child           |
+| `language`  | `"en"` \| `"zh"` \| `"fa"`  | Output language                   |
+| `mode`      | `"ollama"` \| `"api"`        | LLM backend (default: `"ollama"`) |
 
-**Response:**
+**Response**
 
 ```json
 {
@@ -122,11 +126,18 @@ Frontend will be available at `http://localhost:5173`.
 }
 ```
 
+### `GET /health`
+
+```bash
+curl http://localhost:8000/health
+# {"status":"ok"}
+```
+
 ---
 
-## Using API Mode
+## Using an External API
 
-To use an OpenAI-compatible API instead of Ollama, edit `backend/.env`:
+To use an OpenAI-compatible API instead of Ollama, create `backend/.env`:
 
 ```env
 API_BASE_URL=https://api.openai.com
@@ -134,7 +145,7 @@ API_KEY=sk-your-key-here
 API_MODEL=gpt-4o
 ```
 
-Then in the UI, switch the mode toggle to **API**.
+Then switch the mode toggle to **API** in the UI.
 
 ---
 
@@ -150,21 +161,16 @@ kid-explain-app/
 │   │   └── llm_service.py       # Ollama + API generation
 │   ├── utils/
 │   │   └── prompt_builder.py    # Age/language prompt logic
-│   ├── .env                     # Local config (gitignored)
-│   ├── .env.example             # Config template
 │   └── requirements.txt
 └── frontend/
     ├── src/
     │   ├── App.tsx               # Main app component
-    │   ├── main.tsx              # Entry point
-    │   ├── index.css             # Tailwind imports
     │   ├── types/index.ts        # Shared TypeScript types
     │   └── components/
     │       ├── AgeSelector.tsx
     │       ├── LanguageSelector.tsx
     │       ├── ModeSelector.tsx
     │       └── ExplanationOutput.tsx
-    ├── index.html
     ├── vite.config.ts
     ├── tailwind.config.js
     └── package.json
@@ -172,7 +178,7 @@ kid-explain-app/
 
 ---
 
-## Example Prompts
+## Example Questions
 
 | Question | Age | Language |
 |---|---|---|
@@ -180,12 +186,4 @@ kid-explain-app/
 | What is rain? | 0–2 | Chinese |
 | Why do people get sick? | 3–5 | Farsi |
 | Where does food go when we eat it? | 3–5 | English |
-
----
-
-## Health Check
-
-```bash
-curl http://localhost:8000/health
-# {"status":"ok"}
-```
+| What is death? | 3–5 | English |
